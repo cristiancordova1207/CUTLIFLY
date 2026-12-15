@@ -21,6 +21,7 @@ namespace Cutlify.UI
         private static readonly string[] AudioFmts = { "mp3", "m4a", "opus", "flac", "wav" };
         private MediaInfo _info;
         private string _analyzedUrl;
+        private static string _lastUsedUrl; // solo en memoria, nunca en disco
         private CancellationTokenSource _analyzeCts, _downloadCts;
         private List<string> _lastFiles;
         private bool _loading;
@@ -92,7 +93,8 @@ namespace Cutlify.UI
             UrlBox.Focus();
             string clip = null;
             try { if (System.Windows.Clipboard.ContainsText()) clip = System.Windows.Clipboard.GetText().Trim(); } catch { }
-            if (_downloadCts == null && Downloader.LooksLikeUrl(clip) && clip != UrlBox.Text.Trim()) UrlBox.Text = clip;
+            // Solo un enlace recién copiado: el que ya se usó no vuelve a aparecer al abrir el panel.
+            if (_downloadCts == null && Downloader.LooksLikeUrl(clip) && clip != _lastUsedUrl && clip != UrlBox.Text.Trim()) UrlBox.Text = clip;
             UrlBox.SelectAll();
         }
 
@@ -136,7 +138,7 @@ namespace Cutlify.UI
             if (_downloadCts != null) return;
             _analyzeCts?.Cancel();
             var cts = _analyzeCts = new CancellationTokenSource();
-            _analyzedUrl = url;
+            _analyzedUrl = _lastUsedUrl = url;
             Result.Visibility = Visibility.Collapsed;
             ShowFileButton.Visibility = Visibility.Collapsed;
             Status("Analizando…");

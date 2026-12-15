@@ -2,6 +2,11 @@
 
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.7.1] - 2026-12-14
+
+### Changed
+- El panel de descargas solo pega un enlace **recién copiado**: el que ya usaste no vuelve a aparecer al abrirlo (se abre vacío). No se guarda ningún enlace en disco.
+
 ## [1.7.0] - 2026-12-14
 
 ### Added
