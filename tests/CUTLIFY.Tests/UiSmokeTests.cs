@@ -87,6 +87,7 @@ namespace Cutlify.Tests
                     Pump(new PinWindow(img));
                     Pump(new OcrWindow("Texto de prueba"));
                     Pump(new AudioRecorderWindow(controller));
+                    Pump(new DownloaderWindow());
                     Assert.True(System.IO.File.Exists(ThumbnailService.CreateWaveform(new[] { 0.1f, 0.8f, 0.4f }, "wave-" + style.Id + theme)));
                     Pump(new CountdownWindow("Captura"));
                     var dlg = new DialogWindow("Título", "Mensaje", 1, "Cancelar", "Aceptar");

@@ -35,6 +35,22 @@ namespace Cutlify
             if (file != null) w.OpenFile(file);
         }
 
+        private DownloaderWindow _downloader;
+
+        /// <summary>Panel rápido de descargas (atajo): junto al cursor, con el enlace del portapapeles ya pegado.</summary>
+        public void ShowDownloader()
+        {
+            if (_downloader == null)
+            {
+                _downloader = new DownloaderWindow();
+                _downloader.Closed += (_, __) => _downloader = null;
+                _downloader.Show();
+                _downloader.Place();
+            }
+            if (_downloader.WindowState == System.Windows.WindowState.Minimized) _downloader.WindowState = System.Windows.WindowState.Normal;
+            _downloader.PrepareFromClipboard();
+        }
+
         /// <summary>La vista previa de la ventana principal bloquea el archivo: se suelta antes de sobrescribirlo.</summary>
         public void ReleaseMedia(string path)
         {

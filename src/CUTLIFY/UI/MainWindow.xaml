@@ -66,6 +66,8 @@
                             <Separator/>
                             <MenuItem x:Name="NewAudioEditor" Header="Editor de audio…" Icon="&#xE8D6;"/>
                             <MenuItem x:Name="NewVideoEditor" Header="Editor de vídeo…" Icon="&#xE714;"/>
+                            <Separator/>
+                            <MenuItem x:Name="NewDownload" Header="Descargar vídeo, audio o miniatura…" Icon="&#xE896;"/>
                         </ContextMenu>
                     </Button.ContextMenu>
                 </Button>

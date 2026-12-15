@@ -87,6 +87,17 @@ namespace Cutlify.Settings
         public string HotkeyOpen { get; set; } = "Ctrl+Shift+X";
         public string HotkeyRepeat { get; set; } = "Alt+N";
         public string HotkeyAudio { get; set; } = "Win+Shift+A";
+        public string HotkeyDownload { get; set; } = "Ctrl+Up";
+
+        // Descargas (panel rápido)
+        public bool DownloadAutoAnalyze { get; set; } = true;   // false = pulsar «Analizar»
+        public string DownloadPosition { get; set; } = "Cursor"; // Cursor | nombre del monitor (\\.\DISPLAY2) = centrado en él
+        public string DownloadFolder { get; set; }             // null = Documentos\CUTLIFY\Descargas
+        public string DownloadMode { get; set; } = "video";    // video | audio | thumbnail
+        public int DownloadHeight { get; set; } = 1080;        // 0 = máxima
+        public string DownloadContainer { get; set; } = "mp4";
+        public string DownloadAudioFormat { get; set; } = "mp3";
+        public bool DownloadMetadata { get; set; }
 
         // Editor
         public List<string> RecentColors { get; set; } = new List<string>();

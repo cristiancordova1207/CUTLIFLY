@@ -2,6 +2,17 @@
 
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.7.0] - 2026-12-14
+
+### Added
+- **Descargas rápidas** (`Ctrl + ↑`): un panel pequeño junto al cursor. Si tienes un enlace copiado se pega solo y se analiza al instante (o con el botón **Analizar**, en Ajustes → Atajos). Muestra miniatura, título, canal, vistas, fecha y duración.
+  - **Vídeo**: Máxima, 4K, 1440p, 1080p, 720p… con resolución, fps y tamaño aproximado; MP4 (H.264, listo para Premiere), MKV o WEBM; subtítulos.
+  - **Audio**: MP3, M4A, OPUS, FLAC o WAV a la máxima calidad.
+  - **Miniatura** a la máxima resolución, en JPG.
+  - Progreso con velocidad y tiempo restante, cancelar, «Mostrar en la carpeta» y carpeta configurable (`Documentos\CUTLIFY\Descargas`). Recuerda tus últimas opciones.
+  - Mismo motor que FLUX (yt-dlp + ffmpeg): YouTube, TikTok, Instagram, X, Facebook, Twitch, Vimeo, SoundCloud y más de mil sitios. Usa el yt-dlp de FLUX si está instalado; si no, `winget install yt-dlp.yt-dlp`.
+- «Descargar…» en el menú **Nuevo** y en la bandeja.
+
 ## [1.6.0] - 2026-11-06
 
 ### Added

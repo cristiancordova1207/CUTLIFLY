@@ -81,6 +81,14 @@ namespace Cutlify.UI
             HkOpenButton.Click += (_, __) => BeginHotkeyCapture("open");
             HkRepeatButton.Click += (_, __) => BeginHotkeyCapture("repeat");
             HkAudioButton.Click += (_, __) => BeginHotkeyCapture("audio");
+            HkDownloadButton.Click += (_, __) => BeginHotkeyCapture("download");
+            DownloadPositionCombo.Items.Add(new ComboBoxItem { Content = "Junto al cursor", Tag = "Cursor" });
+            foreach (var scr in System.Windows.Forms.Screen.AllScreens.OrderBy(x => x.DeviceName))
+                DownloadPositionCombo.Items.Add(new ComboBoxItem { Content = DownloaderWindow.ScreenLabel(scr), Tag = scr.DeviceName });
+            DownloadPositionCombo.SelectionChanged += (_, __) =>
+            {
+                if (!_loading && DownloadPositionCombo.SelectedItem is ComboBoxItem it) { S.DownloadPosition = (string)it.Tag; SettingsService.Save(); }
+            };
             OpenAudioRecorderButton.Click += (_, __) => _app.ShowAudioRecorder();
             HkResetButton.Click += (_, __) =>
             {
@@ -90,6 +98,7 @@ namespace Cutlify.UI
                 S.HotkeyOpen = d.HotkeyOpen;
                 S.HotkeyRepeat = d.HotkeyRepeat;
                 S.HotkeyAudio = d.HotkeyAudio;
+                S.HotkeyDownload = d.HotkeyDownload;
                 SettingsService.Save();
                 HkStatus.Text = _app.ApplyHotkeys();
                 LoadValues();
@@ -154,6 +163,9 @@ namespace Cutlify.UI
             HkOpenText.Text = S.HotkeyOpen;
             HkRepeatText.Text = S.HotkeyRepeat;
             HkAudioText.Text = S.HotkeyAudio;
+            HkDownloadText.Text = S.HotkeyDownload;
+            MainWindow.SelectByTag(DownloadPositionCombo, S.DownloadPosition);
+            if (DownloadPositionCombo.SelectedIndex < 0) DownloadPositionCombo.SelectedIndex = 0; // pantalla desconectada → cursor
             CapturesFolderText.Text = AppPaths.CapturesFolder;
             RecordingsFolderText.Text = AppPaths.RecordingsFolder;
             VersionText.Text = "Versión " + UpdateService.CurrentVersionText;
@@ -468,7 +480,7 @@ namespace Cutlify.UI
         {
             _capturingHotkey = which;
             HkStatus.Text = "Pulsa la nueva combinación (con Ctrl, Alt, Shift o Win)…";
-            var label = which switch { "capture" => HkCaptureText, "record" => HkRecordText, "repeat" => HkRepeatText, "audio" => HkAudioText, _ => HkOpenText };
+            var label = which switch { "capture" => HkCaptureText, "record" => HkRecordText, "repeat" => HkRepeatText, "audio" => HkAudioText, "download" => HkDownloadText, _ => HkOpenText };
             label.Text = "…";
             _app.Hotkeys.CaptureNext(hk => OnHotkeyCaptured(hk));
         }
@@ -478,7 +490,7 @@ namespace Cutlify.UI
             var which = _capturingHotkey;
             _capturingHotkey = null;
             string text = hk.ToString();
-            var others = new[] { ("capture", S.HotkeyCapture), ("record", S.HotkeyRecord), ("open", S.HotkeyOpen), ("repeat", S.HotkeyRepeat), ("audio", S.HotkeyAudio) }
+            var others = new[] { ("capture", S.HotkeyCapture), ("record", S.HotkeyRecord), ("open", S.HotkeyOpen), ("repeat", S.HotkeyRepeat), ("audio", S.HotkeyAudio), ("download", S.HotkeyDownload) }
                 .Where(o => o.Item1 != which).Select(o => o.Item2);
             if (others.Any(o => Hotkey.TryParse(o, out var x) && x.Equals(hk)))
                 HkStatus.Text = $"Conflicto: {text} ya está asignado a otra acción de CUTLIFY.";
@@ -492,6 +504,7 @@ namespace Cutlify.UI
                     case "record": S.HotkeyRecord = text; break;
                     case "repeat": S.HotkeyRepeat = text; break;
                     case "audio": S.HotkeyAudio = text; break;
+                    case "download": S.HotkeyDownload = text; break;
                     default: S.HotkeyOpen = text; break;
                 }
                 SettingsService.Save();

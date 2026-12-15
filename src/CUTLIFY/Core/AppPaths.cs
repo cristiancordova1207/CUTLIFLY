@@ -41,6 +41,9 @@ namespace Cutlify.Core
         public static string RecordingsFolder =>
             Ensure(string.IsNullOrWhiteSpace(SettingsService.Current.RecordingsFolder) ? DefaultRecordingsFolder : SettingsService.Current.RecordingsFolder);
 
+        public static string DownloadsFolder =>
+            Ensure(string.IsNullOrWhiteSpace(SettingsService.Current.DownloadFolder) ? Path.Combine(DocumentsRoot, "Descargas") : SettingsService.Current.DownloadFolder);
+
         /// <summary>Crea Documentos\CUTLIFY y sus subcarpetas (primer inicio y cada arranque).</summary>
         public static void EnsureUserFolders()
         {

@@ -397,6 +397,25 @@
                             <TextBlock Text="Grabadora de audio (iniciar / detener)" VerticalAlignment="Center"/>
                         </DockPanel>
                     </Border>
+                    <Border Style="{StaticResource Row}">
+                        <DockPanel>
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                <Border Style="{StaticResource Key}"><TextBlock x:Name="HkDownloadText" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" HorizontalAlignment="Center"/></Border>
+                                <Button x:Name="HkDownloadButton" Style="{StaticResource OutlineButton}" Content="Cambiar" Margin="8,0,0,0" Tag="download"/>
+                            </StackPanel>
+                            <TextBlock Text="Descargar (vídeo, audio o miniatura de un enlace)" VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Row}">
+                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding DownloadAutoAnalyze}"
+                                  Content="Descargas: analizar el enlace al pegarlo (si lo desactivas, se confirma con el botón Analizar)"/>
+                    </Border>
+                    <Border Style="{StaticResource Row}">
+                        <DockPanel>
+                            <ComboBox x:Name="DownloadPositionCombo" DockPanel.Dock="Right" MinWidth="280" AutomationProperties.Name="Dónde aparece el panel de descargas"/>
+                            <TextBlock Text="Dónde aparece el panel de descargas" VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </Border>
                     <TextBlock x:Name="HkStatus" Margin="2,6,0,0" TextWrapping="Wrap" Style="{StaticResource Secondary}"/>
                     <Button x:Name="HkResetButton" Style="{StaticResource SoftButton}" Content="Restablecer atajos" HorizontalAlignment="Left" Margin="0,10,0,0"/>
                     <TextBlock Margin="2,14,0,0" TextWrapping="Wrap" Style="{StaticResource Secondary}"
