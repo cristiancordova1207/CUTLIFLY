@@ -1,4 +1,4 @@
-# Changelog
+﻿# Changelog
 
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
 
@@ -12,6 +12,10 @@ Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
   - Progreso con velocidad y tiempo restante, cancelar, «Mostrar en la carpeta» y carpeta configurable (`Documentos\CUTLIFY\Descargas`). Recuerda tus últimas opciones.
   - Mismo motor que FLUX (yt-dlp + ffmpeg): YouTube, TikTok, Instagram, X, Facebook, Twitch, Vimeo, SoundCloud y más de mil sitios. Usa el yt-dlp de FLUX si está instalado; si no, `winget install yt-dlp.yt-dlp`.
 - «Descargar…» en el menú **Nuevo** y en la bandeja.
+- Posición del panel en Configuración → Atajos: junto al cursor o centrado en la pantalla 1, 2…
+
+### Changed
+- Barras de desplazamiento finas con los colores del tema en todo CUTLIFY (sin las grises de Windows con flechas).
 
 ## [1.6.0] - 2026-11-06
 

@@ -113,7 +113,7 @@ namespace Cutlify.UI
             scr ??= System.Windows.Forms.Screen.FromPoint(cursor);
             var wa = scr.WorkingArea;
             double k = Native.DpiScaleAt(wa.Left + wa.Width / 2, wa.Top + wa.Height / 2);
-            int w = (int)(Width * k), h = (int)(580 * k); // alto con el resultado desplegado
+            int w = (int)(Width * k), h = (int)(640 * k); // alto con el resultado desplegado
             int x = onCursor ? cursor.X - w / 2 : wa.Left + (wa.Width - w) / 2;
             int y = onCursor ? cursor.Y - (int)(40 * k) : wa.Top + (wa.Height - h) / 2;
             x = Math.Max(wa.Left, Math.Min(x, wa.Right - w));

@@ -1,4 +1,4 @@
-<Window x:Class="Cutlify.UI.DownloaderWindow"
+﻿<Window x:Class="Cutlify.UI.DownloaderWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Descargar — CUTLIFY" Width="400" SizeToContent="Height" ResizeMode="NoResize"
@@ -13,7 +13,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
-                        <Border x:Name="bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="7" Padding="8,4" Margin="0,0,0,2">
+                        <Border x:Name="bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="7" Padding="8,3" Margin="0,0,0,1">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
@@ -23,7 +23,7 @@
                                 </Grid.ColumnDefinitions>
                                 <Ellipse x:Name="ring" Width="12" Height="12" Stroke="{DynamicResource TextSecondary}" StrokeThickness="1.4" VerticalAlignment="Center"/>
                                 <Ellipse x:Name="dot" Width="6" Height="6" Fill="{DynamicResource Accent}" Visibility="Collapsed" VerticalAlignment="Center"/>
-                                <TextBlock Grid.Column="1" Text="{Binding Label}" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Label}" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource Text}"/>
                                 <TextBlock Grid.Column="2" Text="{Binding Detail}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                 <TextBlock Grid.Column="3" Text="{Binding SizeText}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="8,0,0,0"/>
                             </Grid>
@@ -130,7 +130,7 @@
                 </Border>
 
                 <StackPanel x:Name="VideoPanel">
-                    <ListBox x:Name="QualityList" BorderThickness="0" Background="Transparent" MaxHeight="190"
+                    <ListBox x:Name="QualityList" BorderThickness="0" Background="Transparent" ScrollViewer.VerticalScrollBarVisibility="Disabled"
                              ItemContainerStyle="{StaticResource QualityItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                              AutomationProperties.Name="Calidad"/>
                     <Grid Margin="0,6,0,0">
@@ -140,8 +140,8 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <ComboBox x:Name="ContainerCombo" AutomationProperties.Name="Formato del vídeo">
-                            <ComboBoxItem Tag="mp4">MP4 (H.264, para Premiere)</ComboBoxItem>
-                            <ComboBoxItem Tag="mkv">MKV (calidad original)</ComboBoxItem>
+                            <ComboBoxItem Tag="mp4" ToolTip="H.264: se abre en Premiere y en cualquier sitio">MP4 · H.264</ComboBoxItem>
+                            <ComboBoxItem Tag="mkv" ToolTip="Códec original, sin límites de formato">MKV · original</ComboBoxItem>
                             <ComboBoxItem Tag="webm">WEBM</ComboBoxItem>
                         </ComboBox>
                         <ComboBox x:Name="SubsCombo" Grid.Column="2" AutomationProperties.Name="Subtítulos"/>
