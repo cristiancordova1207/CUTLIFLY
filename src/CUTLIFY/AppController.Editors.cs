@@ -51,6 +51,22 @@ namespace Cutlify
             _downloader.PrepareFromClipboard();
         }
 
+        private StretchWindow _stretch;
+
+        /// <summary>Panel de resolución estirada (atajo): pantalla + resolución para jugar estirado.</summary>
+        public void ShowStretch()
+        {
+            if (_stretch == null)
+            {
+                _stretch = new StretchWindow();
+                _stretch.Closed += (_, __) => _stretch = null;
+                _stretch.Show();
+                _stretch.Place();
+            }
+            if (_stretch.WindowState == System.Windows.WindowState.Minimized) _stretch.WindowState = System.Windows.WindowState.Normal;
+            _stretch.Activate();
+        }
+
         /// <summary>La vista previa de la ventana principal bloquea el archivo: se suelta antes de sobrescribirlo.</summary>
         public void ReleaseMedia(string path)
         {

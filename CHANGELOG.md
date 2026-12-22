@@ -2,6 +2,15 @@
 
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.8.0] - 2026-12-21
+
+### Added
+- **Resolución estirada** (`Ctrl + ↓`): un panel pequeño para jugar estirado (Roblox, Fortnite, CS…). Eliges la **pantalla** y la **resolución** (1440×1080, 1280×1024, 1280×960, 1024×768 o cualquiera que admita tu monitor, con sus Hz) y se aplica con escalado «estirar», sin barras negras.
+  - Tras aplicar, 15 s para pulsar **Mantener**: si la pantalla se queda en negro, se revierte sola.
+  - **Restaurar** vuelve a la resolución normal; al reiniciar el PC también vuelve sola.
+  - Recuerda la pantalla y la resolución. Atajo configurable en Ajustes → Atajos.
+- «Resolución estirada…» en el menú **Nuevo** y en la bandeja.
+
 ## [1.7.1] - 2026-12-14
 
 ### Changed

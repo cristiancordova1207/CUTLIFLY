@@ -88,6 +88,12 @@ namespace Cutlify.Settings
         public string HotkeyRepeat { get; set; } = "Alt+N";
         public string HotkeyAudio { get; set; } = "Win+Shift+A";
         public string HotkeyDownload { get; set; } = "Ctrl+Up";
+        public string HotkeyStretch { get; set; } = "Ctrl+Down";
+
+        // Resolución estirada (panel rápido)
+        public string StretchMonitor { get; set; }              // \\.\DISPLAY2; null = la del cursor
+        public int StretchWidth { get; set; } = 1440;
+        public int StretchHeight { get; set; } = 1080;
 
         // Descargas (panel rápido)
         public bool DownloadAutoAnalyze { get; set; } = true;   // false = pulsar «Analizar»

@@ -93,6 +93,7 @@ namespace Cutlify
                 record: () => StartRecording(SettingsService.Current.LastRecordMode, 0, false),
                 audio: () => ShowAudioRecorder(),
                 download: ShowDownloader,
+                stretch: ShowStretch,
                 open: () => ShowMainWindow(),
                 settings: () => ShowSettings(),
                 togglePause: TogglePause,
@@ -134,6 +135,7 @@ namespace Cutlify
             Bind(s.HotkeyRepeat, "repetir captura", () => RepeatLastCapture());
             Bind(s.HotkeyAudio, "grabadora de audio", ToggleAudioRecording);
             Bind(s.HotkeyDownload, "descargar", ShowDownloader);
+            Bind(s.HotkeyStretch, "resolución estirada", ShowStretch);
             return string.Join("\n", errors);
         }
 

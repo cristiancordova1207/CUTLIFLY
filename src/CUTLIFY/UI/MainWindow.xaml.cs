@@ -62,6 +62,7 @@ namespace Cutlify.UI
             NewAudioEditor.Click += (_, __) => _app.ShowAudioEditor();
             NewVideoEditor.Click += (_, __) => _app.ShowVideoEditor();
             NewDownload.Click += (_, __) => _app.ShowDownloader();
+            NewStretch.Click += (_, __) => _app.ShowStretch();
             EmptyCapture.Click += (_, __) => _app.StartCapture(SelectedMode, SelectedDelay, true);
             EmptyRecord.Click += (_, __) => _app.StartRecording(SelectedMode, SelectedDelay, true);
             RepeatButton.Click += (_, __) => _app.RepeatLastCapture();

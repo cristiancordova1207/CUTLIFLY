@@ -407,6 +407,15 @@
                         </DockPanel>
                     </Border>
                     <Border Style="{StaticResource Row}">
+                        <DockPanel>
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                                <Border Style="{StaticResource Key}"><TextBlock x:Name="HkStretchText" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" HorizontalAlignment="Center"/></Border>
+                                <Button x:Name="HkStretchButton" Style="{StaticResource OutlineButton}" Content="Cambiar" Margin="8,0,0,0" Tag="stretch"/>
+                            </StackPanel>
+                            <TextBlock Text="Resolución estirada (elegir pantalla y resolución para jugar)" VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Row}">
                         <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding DownloadAutoAnalyze}"
                                   Content="Descargas: analizar el enlace al pegarlo (si lo desactivas, se confirma con el botón Analizar)"/>
                     </Border>

@@ -50,6 +50,7 @@ Los temporales viven en `%LOCALAPPDATA%` (no en Documentos) para no sincronizar 
 | `Alt + N` | Repetir la última captura |
 | `Win + Shift + A` | Grabadora de audio (iniciar / detener con las pistas configuradas) |
 | `Ctrl + ↑` | Descargar: panel rápido para vídeo, audio o miniatura de un enlace |
+| `Ctrl + ↓` | Resolución estirada: elegir pantalla y resolución (1440×1080…) para jugar estirado |
 | `Ctrl + C` / `Ctrl + S` / `Ctrl + Shift + S` | Copiar / guardar / guardar como (editor) |
 | `Ctrl + Z` / `Ctrl + Y` | Deshacer / rehacer |
 

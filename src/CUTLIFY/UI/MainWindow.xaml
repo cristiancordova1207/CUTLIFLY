@@ -68,6 +68,7 @@
                             <MenuItem x:Name="NewVideoEditor" Header="Editor de vídeo…" Icon="&#xE714;"/>
                             <Separator/>
                             <MenuItem x:Name="NewDownload" Header="Descargar vídeo, audio o miniatura…" Icon="&#xE896;"/>
+                            <MenuItem x:Name="NewStretch" Header="Resolución estirada…" Icon="&#xE740;"/>
                         </ContextMenu>
                     </Button.ContextMenu>
                 </Button>
