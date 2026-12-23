@@ -94,6 +94,7 @@ namespace Cutlify.Settings
         public string StretchMonitor { get; set; }              // \\.\DISPLAY2; null = la del cursor
         public int StretchWidth { get; set; } = 1440;
         public int StretchHeight { get; set; } = 1080;
+        public Dictionary<string, double> ColorGamma { get; set; } = new Dictionary<string, double>(); // por pantalla; 1 = normal
 
         // Descargas (panel rápido)
         public bool DownloadAutoAnalyze { get; set; } = true;   // false = pulsar «Analizar»

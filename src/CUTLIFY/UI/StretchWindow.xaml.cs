@@ -44,6 +44,7 @@ namespace Cutlify.UI
             RestoreButton.Click += (_, __) => { StopConfirm(); if (Device != null) DisplayModes.Restore(Device); Refresh("Resolución normal restaurada."); };
             KeepButton.Click += (_, __) => { StopConfirm(); Refresh("Listo. Para volver a la normal: " + S.HotkeyStretch.Replace("+", " + ").Replace("Down", "↓") + " → Restaurar."); };
             RevertButton.Click += (_, __) => Revert();
+            ResetColorsButton.Click += (_, __) => ResetColors();
             _timer.Tick += (_, __) =>
             {
                 if (--_left <= 0) Revert();
@@ -64,7 +65,8 @@ namespace Cutlify.UI
             {
                 var cur = DisplayModes.Current(scr.DeviceName);
                 var n = System.Text.RegularExpressions.Regex.Match(scr.DeviceName, @"\d+$").Value;
-                ScreenCombo.Items.Add(new ComboBoxItem { Content = $"Pantalla {n}  ·  {cur.W}×{cur.H}" + (scr.Primary ? " (principal)" : ""), Tag = scr.DeviceName });
+                var name = DisplayColor.MonitorName(scr.DeviceName);
+                ScreenCombo.Items.Add(new ComboBoxItem { Content = $"Pantalla {n}" + (name != null ? "  ·  " + name : "") + $"  ·  {cur.W}×{cur.H}" + (scr.Primary ? " (principal)" : ""), Tag = scr.DeviceName });
             }
             keep = screens.Any(x => x.DeviceName == keep) ? keep : System.Windows.Forms.Screen.FromPoint(System.Windows.Forms.Cursor.Position).DeviceName;
             MainWindow.SelectByTag(ScreenCombo, keep);
@@ -87,6 +89,7 @@ namespace Cutlify.UI
             if (ModeList.SelectedItem != null) ModeList.ScrollIntoView(ModeList.SelectedItem);
             _loading = false;
 
+            LoadColors();
             var cur = DisplayModes.Current(Device);
             Status(cur.W != saved.W || cur.H != saved.H ? $"Ahora: {cur.W}×{cur.H} (normal: {saved.W}×{saved.H})." : null);
         }
@@ -119,6 +122,72 @@ namespace Cutlify.UI
             Refresh("Revertido a la resolución anterior.");
         }
 
+        // ── Colores ──────────────────────────────────────────────────────────
+        private static readonly (string Name, int Type)[] DriverColors =
+            { ("Saturación", DisplayColor.Saturation), ("Brillo", DisplayColor.Brightness), ("Contraste", DisplayColor.Contrast), ("Tono", DisplayColor.Hue) };
+
+        private static double GammaOf(string dev) => S.ColorGamma.TryGetValue(dev, out var g) ? g : 1.0;
+
+        /// <summary>Gamma guardado de cada pantalla: Windows lo borra al cambiar de resolución o al reiniciar.</summary>
+        public static void ReapplyGamma()
+        {
+            foreach (var kv in S.ColorGamma)
+                if (Math.Abs(kv.Value - 1) > 0.001) DisplayColor.SetGamma(kv.Key, kv.Value);
+        }
+
+        private void LoadColors()
+        {
+            ColorRows.Children.Clear();
+            var dev = Device;
+            if (dev == null) return;
+            bool any = false;
+            foreach (var (name, type) in DriverColors)
+            {
+                var r = DisplayColor.Get(dev, type);
+                if (r == null) continue;
+                any = true;
+                AddColorRow(name, r.Min, r.Max, r.Current, r.Step, v => v.ToString("0"), v => DisplayColor.Set(dev, type, (int)Math.Round(v)));
+            }
+            AddColorRow("Gamma", DisplayColor.GammaMin, DisplayColor.GammaMax, GammaOf(dev), 0.05, v => v.ToString("0.00"), v =>
+            {
+                S.ColorGamma[dev] = Math.Round(v, 2);
+                DisplayColor.SetGamma(dev, v);
+            });
+            ColorNote.Visibility = any ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        /// <summary>Fila: nombre · deslizador · valor. Se aplica mientras arrastras.</summary>
+        private void AddColorRow(string name, double min, double max, double value, double step, Func<double, string> format, Action<double> apply)
+        {
+            var g = new Grid { Margin = new Thickness(2, 1, 0, 1) };
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(78) });
+            g.ColumnDefinitions.Add(new ColumnDefinition());
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(40) });
+            var label = new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center };
+            var slider = new Slider { Minimum = min, Maximum = max, Value = value, SmallChange = step, LargeChange = step * 10, TickFrequency = step,
+                                      IsSnapToTickEnabled = true, VerticalAlignment = VerticalAlignment.Center, IsMoveToPointEnabled = true };
+            System.Windows.Automation.AutomationProperties.SetName(slider, name);
+            var text = new TextBlock { Text = format(value), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
+            text.SetResourceReference(TextBlock.ForegroundProperty, "TextSecondary");
+            slider.ValueChanged += (_, e) => { text.Text = format(e.NewValue); apply(e.NewValue); };
+            Grid.SetColumn(slider, 1);
+            Grid.SetColumn(text, 2);
+            g.Children.Add(label); g.Children.Add(slider); g.Children.Add(text);
+            ColorRows.Children.Add(g);
+        }
+
+        private void ResetColors()
+        {
+            var dev = Device;
+            if (dev == null) return;
+            foreach (var (_, type) in DriverColors)
+                if (DisplayColor.Get(dev, type) is ColorRange r) DisplayColor.Set(dev, type, r.Default);
+            S.ColorGamma.Remove(dev);
+            DisplayColor.SetGamma(dev, 1.0);
+            LoadColors();
+            Status("Colores normales en esta pantalla.");
+        }
+
         private void StopConfirm()
         {
             _timer.Stop();
@@ -129,6 +198,7 @@ namespace Cutlify.UI
         /// <summary>Tras un cambio: la etiqueta de la pantalla muestra la resolución nueva.</summary>
         private void Refresh(string status)
         {
+            ReapplyGamma(); // el cambio de resolución borra la rampa gamma
             LoadScreens();
             if (status != null) Status(status);
         }

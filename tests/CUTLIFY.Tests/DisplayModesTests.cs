@@ -21,6 +21,18 @@ namespace Cutlify.Tests
             Assert.True(l.Single(m => m.Width == 1280 && m.Height == 1024).Listed);
         }
 
+        [Fact]
+        public void GammaRamp_IdentityAtOne_BrighterAboveOne()
+        {
+            var id = DisplayColor.Ramp(1.0);
+            Assert.Equal(0, id[0]);
+            Assert.Equal(65535, id[255]);
+            Assert.Equal(128 * 257, id[128]);           // 1.0 = sin cambio
+            Assert.Equal(id[128], id[256 + 128]);       // mismos 3 canales
+            Assert.True(DisplayColor.Ramp(1.4)[64] > id[64]); // > 1 aclara las sombras
+            Assert.True(DisplayColor.Ramp(0.7)[64] < id[64]);
+        }
+
         [Theory]
         [InlineData(1440, 1080, "4:3")]
         [InlineData(1280, 1024, "5:4")]

@@ -2,6 +2,15 @@
 
 Todas las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.9.0] - 2026-12-23
+
+### Added
+- **Colores** en el panel de resolución estirada (`Ctrl + ↓`), para la pantalla elegida y al momento mientras arrastras:
+  - **Saturación**, **brillo**, **contraste** y **tono** con el driver de AMD (lo mismo que Adrenalin; se mantiene hasta que lo cambies).
+  - **Gamma** (0.6–1.6) con cualquier tarjeta: aclara u oscurece las sombras. Se recuerda por pantalla y se vuelve a poner al abrir CUTLIFY y tras cambiar de resolución.
+  - **Restablecer** deja los colores normales de esa pantalla.
+- La lista de pantallas muestra el nombre del monitor.
+
 ## [1.8.0] - 2026-12-21
 
 ### Added

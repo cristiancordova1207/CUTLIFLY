@@ -65,7 +65,7 @@
 
             <!-- Resolución -->
             <TextBlock Text="Resolución" Foreground="{DynamicResource TextSecondary}" Margin="2,10,0,4" FontSize="11.5"/>
-            <ListBox x:Name="ModeList" BorderThickness="0" Background="Transparent" MaxHeight="230"
+            <ListBox x:Name="ModeList" BorderThickness="0" Background="Transparent" MaxHeight="180"
                      ItemContainerStyle="{StaticResource ModeItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      AutomationProperties.Name="Resolución"/>
 
@@ -103,8 +103,18 @@
                 <Button x:Name="RevertButton" Grid.Column="2" Style="{StaticResource OutlineButton}" Padding="10,7" Content="Revertir"/>
             </Grid>
 
+            <!-- Colores (se aplican al momento) -->
+            <DockPanel Margin="2,14,0,4">
+                <Button x:Name="ResetColorsButton" DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Padding="6,2" Cursor="Hand"
+                        Content="Restablecer" FontSize="11.5" ToolTip="Vuelve a los colores normales de esta pantalla"/>
+                <TextBlock Text="Colores" Foreground="{DynamicResource TextSecondary}" FontSize="11.5" VerticalAlignment="Center"/>
+            </DockPanel>
+            <StackPanel x:Name="ColorRows"/>
+            <TextBlock x:Name="ColorNote" Margin="2,4,0,0" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource TextSecondary}" Visibility="Collapsed"
+                       Text="Saturación, brillo, contraste y tono: solo con tarjetas AMD por ahora."/>
+
             <TextBlock Margin="2,10,0,0" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource TextSecondary}"
-                       Text="Si sale con barras negras, en el panel de NVIDIA / AMD pon el escalado en «Pantalla completa» y que lo haga la GPU. Al reiniciar el PC vuelve la resolución normal."/>
+                       Text="Si sale con barras negras, en el panel de NVIDIA / AMD pon el escalado en «Pantalla completa» y que lo haga la GPU. Al reiniciar el PC vuelve la resolución normal (y el gamma)."/>
         </StackPanel>
     </Border>
 </Window>

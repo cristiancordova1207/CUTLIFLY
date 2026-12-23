@@ -86,6 +86,7 @@ namespace Cutlify
 
             Hotkeys.Start();
             var problems = ApplyHotkeys();
+            try { StretchWindow.ReapplyGamma(); } catch (Exception ex) { Logger.Warn("Colores", ex.Message); }
             if (!string.IsNullOrEmpty(problems)) Logger.Warn("Hotkeys", problems);
 
             _tray = new TrayIcon(
